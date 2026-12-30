@@ -319,9 +319,8 @@ describe("#sdk SDK.Input", function()
 
                         describe("and matches an open screen", function()
                             before_each(function()
-                                SDK.FrontEnd.GetActiveScreenName = ReturnValueFn(
-                                    "ServerListingScreen"
-                                )
+                                SDK.FrontEnd.GetActiveScreenName =
+                                    ReturnValueFn("ServerListingScreen")
                             end)
 
                             it("should call function", function()

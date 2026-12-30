@@ -108,12 +108,9 @@ describe("#sdk SDK.Remote.Player", function()
             fn()
             assert.spy(_G.TheNet.SendRemoteExecute).was_called(calls)
             if calls > 0 and #args > 0 then
-                assert.spy(_G.TheNet.SendRemoteExecute).was_called_with(
-                    match.is_ref(_G.TheNet),
-                    unpack(args),
-                    1,
-                    3
-                )
+                assert
+                    .spy(_G.TheNet.SendRemoteExecute)
+                    .was_called_with(match.is_ref(_G.TheNet), unpack(args), 1, 3)
             end
         end)
     end

@@ -187,10 +187,9 @@ describe("#sdk SDK.Player.Attribute", function()
                     assert.spy(_G.ThePlayer.components[name][setter]).was_not_called()
                     fn()
                     assert.spy(_G.ThePlayer.components[name][setter]).was_called(1)
-                    assert.spy(_G.ThePlayer.components[name][setter]).was_called_with(
-                        match.is_ref(_G.ThePlayer.components[name]),
-                        value
-                    )
+                    assert
+                        .spy(_G.ThePlayer.components[name][setter])
+                        .was_called_with(match.is_ref(_G.ThePlayer.components[name]), value)
                 end)
 
                 TestReturnTrue(fn)
@@ -272,12 +271,16 @@ describe("#sdk SDK.Player.Attribute", function()
                 describe("when [player].replica.health is available", function()
                     it("should call the [player].replica.health:GetPercent()", function()
                         EachPlayer(function(player)
-                            assert.spy(player.replica[component][component_fn_name]).was_not_called() -- luacheck: only
+                            assert
+                                .spy(player.replica[component][component_fn_name])
+                                .was_not_called() -- luacheck: only
                             Attribute[name](player)
                             assert.spy(player.replica[component][component_fn_name]).was_called(1)
-                            assert.spy(player.replica[component][component_fn_name]).was_called_with( -- luacheck: only
-                                match.is_ref(player.replica[component])
-                            )
+                            assert
+                                .spy(player.replica[component][component_fn_name])
+                                .was_called_with( -- luacheck: only
+                                    match.is_ref(player.replica[component])
+                                )
                         end)
                     end)
 
@@ -426,9 +429,9 @@ describe("#sdk SDK.Player.Attribute", function()
                         assert.spy(player.replica.health.GetPenaltyPercent).was_not_called()
                         Attribute.GetHealthLimitPercent(player)
                         assert.spy(player.replica.health.GetPenaltyPercent).was_called(1)
-                        assert.spy(player.replica.health.GetPenaltyPercent).was_called_with(
-                            match.is_ref(player.replica.health)
-                        )
+                        assert
+                            .spy(player.replica.health.GetPenaltyPercent)
+                            .was_called_with(match.is_ref(player.replica.health))
                     end)
                 end)
 
@@ -469,9 +472,9 @@ describe("#sdk SDK.Player.Attribute", function()
                 assert.spy(_G.ThePlayer.player_classified.currentwereness.value).was_not_called()
                 Attribute.GetWerenessPercent()
                 assert.spy(_G.ThePlayer.player_classified.currentwereness.value).was_called(1)
-                assert.spy(_G.ThePlayer.player_classified.currentwereness.value).was_called_with(
-                    match.is_ref(_G.ThePlayer.player_classified.currentwereness)
-                )
+                assert
+                    .spy(_G.ThePlayer.player_classified.currentwereness.value)
+                    .was_called_with(match.is_ref(_G.ThePlayer.player_classified.currentwereness))
             end)
 
             describe("when some chain fields are missing", function()

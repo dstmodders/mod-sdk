@@ -66,10 +66,9 @@ describe("#sdk SDK.Remote", function()
         assert.spy(_G.TheNet.SendRemoteExecute).was_not_called()
         fn()
         assert.spy(_G.TheNet.SendRemoteExecute).was_called(1)
-        assert.spy(_G.TheNet.SendRemoteExecute).was_called_with(
-            match.is_ref(_G.TheNet),
-            unpack(args)
-        )
+        assert
+            .spy(_G.TheNet.SendRemoteExecute)
+            .was_called_with(match.is_ref(_G.TheNet), unpack(args))
     end
 
     local function TestRemoteValid(name, debug, send, ...)

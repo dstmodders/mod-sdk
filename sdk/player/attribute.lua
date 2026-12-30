@@ -111,8 +111,8 @@ local function SetAttributeComponentPercent(fn_name, options, percent, player)
         }
 
     local setter_fn = type(options) == "table" and options.setter_fn
-        or function(_component, value)
-            _component:SetPercent(math.min(value / 100, 1))
+        or function(attribute_component, value)
+            attribute_component:SetPercent(math.min(value / 100, 1))
         end
 
     if
@@ -366,8 +366,8 @@ end
 function Attribute.SetWerenessPercent(percent, player)
     return SetAttributeComponentPercent("SetWerenessPercent", {
         component = "wereness",
-        post_validation_fn = function(_, _player)
-            if not _player:HasTag("werehuman") then
+        post_validation_fn = function(_, player_target)
+            if not player_target:HasTag("werehuman") then
                 DebugErrorFn("SetWerenessPercent", "Player should be a Woodie")
                 return false
             end

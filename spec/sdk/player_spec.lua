@@ -167,14 +167,8 @@ describe("#sdk SDK.Player", function()
         player_running = MockPlayerInst(4, "PlayerRunning", "KU_four", { "running" })
         player_sinking = MockPlayerInst(5, "PlayerSinking", "KU_five", { "sinking" })
 
-        player_over_water = MockPlayerInst(
-            6,
-            "PlayerOverWater",
-            "KU_three",
-            nil,
-            nil,
-            { 100, 0, 100 }
-        )
+        player_over_water =
+            MockPlayerInst(6, "PlayerOverWater", "KU_three", nil, nil, { 100, 0, 100 })
 
         players = {
             inst,
@@ -271,10 +265,9 @@ describe("#sdk SDK.Player", function()
                     assert.spy(_G.TheNet.GetClientTableForUser).was_not_called()
                     fn()
                     assert.spy(_G.TheNet.GetClientTableForUser).was_called(1)
-                    assert.spy(_G.TheNet.GetClientTableForUser).was_called_with(
-                        _G.TheNet,
-                        _G.ThePlayer.userid
-                    )
+                    assert
+                        .spy(_G.TheNet.GetClientTableForUser)
+                        .was_called_with(_G.TheNet, _G.ThePlayer.userid)
                 end)
 
                 it("should return a client table for user", function()
@@ -456,10 +449,9 @@ describe("#sdk SDK.Player", function()
                         assert.spy(player.HasTag).was_not_called()
                         Player.IsGhost(player)
                         assert.spy(player.HasTag).was_called(1)
-                        assert.spy(player.HasTag).was_called_with(
-                            match.is_ref(player),
-                            "playerghost"
-                        )
+                        assert
+                            .spy(player.HasTag)
+                            .was_called_with(match.is_ref(player), "playerghost")
                     end, {
                         player_dead,
                     })
@@ -496,9 +488,9 @@ describe("#sdk SDK.Player", function()
                 assert.spy(_G.ThePlayer.HUD.IsChatInputScreenOpen).was_not_called()
                 fn()
                 assert.spy(_G.ThePlayer.HUD.IsChatInputScreenOpen).was_called(1)
-                assert.spy(_G.ThePlayer.HUD.IsChatInputScreenOpen).was_called_with(
-                    match.is_ref(_G.ThePlayer.HUD)
-                )
+                assert
+                    .spy(_G.ThePlayer.HUD.IsChatInputScreenOpen)
+                    .was_called_with(match.is_ref(_G.ThePlayer.HUD))
             end)
 
             describe("when some chain fields are missing", function()
@@ -523,9 +515,9 @@ describe("#sdk SDK.Player", function()
                 assert.spy(_G.ThePlayer.HUD.IsConsoleScreenOpen).was_not_called()
                 fn()
                 assert.spy(_G.ThePlayer.HUD.IsConsoleScreenOpen).was_called(1)
-                assert.spy(_G.ThePlayer.HUD.IsConsoleScreenOpen).was_called_with(
-                    match.is_ref(_G.ThePlayer.HUD)
-                )
+                assert
+                    .spy(_G.ThePlayer.HUD.IsConsoleScreenOpen)
+                    .was_called_with(match.is_ref(_G.ThePlayer.HUD))
             end)
 
             describe("when some chain fields are missing", function()
@@ -550,9 +542,9 @@ describe("#sdk SDK.Player", function()
                 assert.spy(_G.ThePlayer.HUD.HasInputFocus).was_not_called()
                 fn()
                 assert.spy(_G.ThePlayer.HUD.HasInputFocus).was_called(1)
-                assert.spy(_G.ThePlayer.HUD.HasInputFocus).was_called_with(
-                    match.is_ref(_G.ThePlayer.HUD)
-                )
+                assert
+                    .spy(_G.ThePlayer.HUD.HasInputFocus)
+                    .was_called_with(match.is_ref(_G.ThePlayer.HUD))
             end)
 
             describe("when some chain fields are missing", function()
@@ -589,9 +581,9 @@ describe("#sdk SDK.Player", function()
                 assert.spy(_G.TheFrontEnd.GetActiveScreen).was_not_called()
                 fn()
                 assert.spy(_G.TheFrontEnd.GetActiveScreen).was_called(1)
-                assert.spy(_G.TheFrontEnd.GetActiveScreen).was_called_with(
-                    match.is_ref(_G.TheFrontEnd)
-                )
+                assert
+                    .spy(_G.TheFrontEnd.GetActiveScreen)
+                    .was_called_with(match.is_ref(_G.TheFrontEnd))
             end)
 
             describe("when some chain fields are missing", function()
@@ -683,10 +675,9 @@ describe("#sdk SDK.Player", function()
                             assert.spy(player.sg.HasStateTag).was_not_called()
                             fn()
                             assert.spy(player.sg.HasStateTag).was_called(1)
-                            assert.spy(player.sg.HasStateTag).was_called_with(
-                                match.is_ref(player.sg),
-                                "idle"
-                            )
+                            assert
+                                .spy(player.sg.HasStateTag)
+                                .was_called_with(match.is_ref(player.sg), "idle")
                         end)
 
                         it("shouldn't call [player].AnimState:IsCurrentAnimation()", function()
@@ -725,10 +716,9 @@ describe("#sdk SDK.Player", function()
                             assert.spy(player.AnimState.IsCurrentAnimation).was_not_called()
                             fn()
                             assert.spy(player.AnimState.IsCurrentAnimation).was_called(1)
-                            assert.spy(player.AnimState.IsCurrentAnimation).was_called_with(
-                                match.is_ref(player.AnimState),
-                                "idle_loop"
-                            )
+                            assert
+                                .spy(player.AnimState.IsCurrentAnimation)
+                                .was_called_with(match.is_ref(player.AnimState), "idle_loop")
                         end)
 
                         TestReturnTrue(fn)
@@ -755,10 +745,9 @@ describe("#sdk SDK.Player", function()
                             assert.spy(player.sg.HasStateTag).was_not_called()
                             Player.IsIdle(player)
                             assert.spy(player.sg.HasStateTag).was_called(1)
-                            assert.spy(player.sg.HasStateTag).was_called_with(
-                                match.is_ref(player.sg),
-                                "idle"
-                            )
+                            assert
+                                .spy(player.sg.HasStateTag)
+                                .was_called_with(match.is_ref(player.sg), "idle")
                         end)
                     end)
 
@@ -802,10 +791,9 @@ describe("#sdk SDK.Player", function()
                             assert.spy(player.AnimState.IsCurrentAnimation).was_not_called()
                             Player.IsIdle(player)
                             assert.spy(player.AnimState.IsCurrentAnimation).was_called(1)
-                            assert.spy(player.AnimState.IsCurrentAnimation).was_called_with(
-                                match.is_ref(player.AnimState),
-                                "idle_loop"
-                            )
+                            assert
+                                .spy(player.AnimState.IsCurrentAnimation)
+                                .was_called_with(match.is_ref(player.AnimState), "idle_loop")
                         end, {
                             inst,
                             player_dead,
@@ -874,12 +862,9 @@ describe("#sdk SDK.Player", function()
                     assert.spy(_G.TheWorld.Map.GetPlatformAtPoint).was_called(0)
                     fn()
                     assert.spy(_G.TheWorld.Map.GetPlatformAtPoint).was_called(1)
-                    assert.spy(_G.TheWorld.Map.GetPlatformAtPoint).was_called_with(
-                        match.is_ref(_G.TheWorld.Map),
-                        1,
-                        0,
-                        -1
-                    )
+                    assert
+                        .spy(_G.TheWorld.Map.GetPlatformAtPoint)
+                        .was_called_with(match.is_ref(_G.TheWorld.Map), 1, 0, -1)
                 end)
 
                 TestReturnTrue(fn)
@@ -931,16 +916,17 @@ describe("#sdk SDK.Player", function()
                     assert.spy(player.Transform.GetWorldPosition).was_not_called()
                     fn()
                     assert.spy(player.Transform.GetWorldPosition).was_called(1)
-                    assert.spy(player.Transform.GetWorldPosition).was_called_with(
-                        match.is_ref(player.Transform)
-                    )
+                    assert
+                        .spy(player.Transform.GetWorldPosition)
+                        .was_called_with(match.is_ref(player.Transform))
                 end)
 
                 it("should call TheWorld.Map:IsVisualGroundAtPoint()", function()
                     assert.spy(_G.TheWorld.Map.IsVisualGroundAtPoint).was_not_called()
                     fn()
                     assert.spy(_G.TheWorld.Map.IsVisualGroundAtPoint).was_called(1)
-                    assert.spy(_G.TheWorld.Map.IsVisualGroundAtPoint).was_called_with(
+                    local spy = assert.spy(_G.TheWorld.Map.IsVisualGroundAtPoint)
+                    spy.was_called_with(
                         match.is_ref(_G.TheWorld.Map),
                         player.Transform.GetWorldPosition()
                     )
@@ -950,7 +936,8 @@ describe("#sdk SDK.Player", function()
                     assert.spy(_G.TheWorld.Map.GetTileAtPoint).was_not_called()
                     fn()
                     assert.spy(_G.TheWorld.Map.GetTileAtPoint).was_called(1)
-                    assert.spy(_G.TheWorld.Map.GetTileAtPoint).was_called_with(
+                    local spy = assert.spy(_G.TheWorld.Map.GetTileAtPoint)
+                    spy.was_called_with(
                         match.is_ref(_G.TheWorld.Map),
                         player.Transform.GetWorldPosition()
                     )
@@ -972,9 +959,9 @@ describe("#sdk SDK.Player", function()
                         assert.spy(player.Transform.GetWorldPosition).was_not_called()
                         Player.IsOverWater(player)
                         assert.spy(player.Transform.GetWorldPosition).was_called(1)
-                        assert.spy(player.Transform.GetWorldPosition).was_called_with(
-                            match.is_ref(player.Transform)
-                        )
+                        assert
+                            .spy(player.Transform.GetWorldPosition)
+                            .was_called_with(match.is_ref(player.Transform))
                     end, {
                         player_over_water,
                     })
@@ -984,7 +971,8 @@ describe("#sdk SDK.Player", function()
                     assert.spy(_G.TheWorld.Map.IsVisualGroundAtPoint).was_not_called()
                     Player.IsOverWater()
                     assert.spy(_G.TheWorld.Map.IsVisualGroundAtPoint).was_called(1)
-                    assert.spy(_G.TheWorld.Map.IsVisualGroundAtPoint).was_called_with(
+                    local spy = assert.spy(_G.TheWorld.Map.IsVisualGroundAtPoint)
+                    spy.was_called_with(
                         match.is_ref(_G.TheWorld.Map),
                         _G.ThePlayer.Transform.GetWorldPosition()
                     )
@@ -1044,10 +1032,9 @@ describe("#sdk SDK.Player", function()
                         assert.spy(player.sg.HasStateTag).was_not_called()
                         fn()
                         assert.spy(player.sg.HasStateTag).was_called(1)
-                        assert.spy(player.sg.HasStateTag).was_called_with(
-                            match.is_ref(player.sg),
-                            "run"
-                        )
+                        assert
+                            .spy(player.sg.HasStateTag)
+                            .was_called_with(match.is_ref(player.sg), "run")
                     end)
 
                     it("shouldn't call [player].AnimState:IsCurrentAnimation()", function()
@@ -1068,14 +1055,12 @@ describe("#sdk SDK.Player", function()
                         assert.spy(player.AnimState.IsCurrentAnimation).was_not_called(2)
                         fn()
                         assert.spy(player.AnimState.IsCurrentAnimation).was_called(2)
-                        assert.spy(player.AnimState.IsCurrentAnimation).was_called_with(
-                            match.is_ref(player.AnimState),
-                            "run_pre"
-                        )
-                        assert.spy(player.AnimState.IsCurrentAnimation).was_called_with(
-                            match.is_ref(player.AnimState),
-                            "run_loop"
-                        )
+                        assert
+                            .spy(player.AnimState.IsCurrentAnimation)
+                            .was_called_with(match.is_ref(player.AnimState), "run_pre")
+                        assert
+                            .spy(player.AnimState.IsCurrentAnimation)
+                            .was_called_with(match.is_ref(player.AnimState), "run_loop")
                     end)
 
                     TestReturnTrue(fn)
@@ -1097,10 +1082,9 @@ describe("#sdk SDK.Player", function()
                             assert.spy(player.sg.HasStateTag).was_not_called()
                             Player.IsRunning(player)
                             assert.spy(player.sg.HasStateTag).was_called(1)
-                            assert.spy(player.sg.HasStateTag).was_called_with(
-                                match.is_ref(player.sg),
-                                "run"
-                            )
+                            assert
+                                .spy(player.sg.HasStateTag)
+                                .was_called_with(match.is_ref(player.sg), "run")
                         end, {
                             player_running,
                         }, function(player)
@@ -1173,14 +1157,12 @@ describe("#sdk SDK.Player", function()
                     assert.spy(player.AnimState.IsCurrentAnimation).was_not_called()
                     fn()
                     assert.spy(player.AnimState.IsCurrentAnimation).was_called(1)
-                    assert.spy(player.AnimState.IsCurrentAnimation).was_called_with(
-                        match.is_ref(player.AnimState),
-                        "sink"
-                    )
-                    assert.spy(player.AnimState.IsCurrentAnimation).was_not_called_with(
-                        match.is_ref(player.AnimState),
-                        "plank_hop"
-                    )
+                    assert
+                        .spy(player.AnimState.IsCurrentAnimation)
+                        .was_called_with(match.is_ref(player.AnimState), "sink")
+                    assert
+                        .spy(player.AnimState.IsCurrentAnimation)
+                        .was_not_called_with(match.is_ref(player.AnimState), "plank_hop")
                 end)
 
                 TestReturnTrue(fn)
@@ -1192,14 +1174,12 @@ describe("#sdk SDK.Player", function()
                         assert.spy(player.AnimState.IsCurrentAnimation).was_not_called()
                         Player.IsSinking(player)
                         assert.spy(player.AnimState.IsCurrentAnimation).was_called(2)
-                        assert.spy(player.AnimState.IsCurrentAnimation).was_called_with(
-                            match.is_ref(player.AnimState),
-                            "sink"
-                        )
-                        assert.spy(player.AnimState.IsCurrentAnimation).was_called_with(
-                            match.is_ref(player.AnimState),
-                            "plank_hop"
-                        )
+                        assert
+                            .spy(player.AnimState.IsCurrentAnimation)
+                            .was_called_with(match.is_ref(player.AnimState), "sink")
+                        assert
+                            .spy(player.AnimState.IsCurrentAnimation)
+                            .was_called_with(match.is_ref(player.AnimState), "plank_hop")
                     end, {
                         player_sinking,
                     })
@@ -1307,10 +1287,9 @@ describe("#sdk SDK.Player", function()
                         fn()
                         assert.spy(_G.TheSim.SetSetting).was_called(calls)
                         if calls > 0 and #args > 0 then
-                            assert.spy(_G.TheSim.SetSetting).was_called_with(
-                                match.is_ref(_G.TheSim),
-                                unpack(args)
-                            )
+                            assert
+                                .spy(_G.TheSim.SetSetting)
+                                .was_called_with(match.is_ref(_G.TheSim), unpack(args))
                         end
                     end
                 )
@@ -1382,10 +1361,9 @@ describe("#sdk SDK.Player", function()
                         assert.spy(inst.EnableMovementPrediction).was_not_called()
                         fn()
                         assert.spy(inst.EnableMovementPrediction).was_called(1)
-                        assert.spy(inst.EnableMovementPrediction).was_called_with(
-                            match.is_ref(inst),
-                            true
-                        )
+                        assert
+                            .spy(inst.EnableMovementPrediction)
+                            .was_called_with(match.is_ref(inst), true)
                     end)
 
                     TestSetSetting(fn, "misc", "movementprediction", "true")
@@ -1402,19 +1380,18 @@ describe("#sdk SDK.Player", function()
                         assert.spy(inst.components.locomotor.Stop).was_not_called()
                         fn()
                         assert.spy(inst.components.locomotor.Stop).was_called(1)
-                        assert.spy(inst.components.locomotor.Stop).was_called_with(
-                            match.is_ref(inst.components.locomotor)
-                        )
+                        assert
+                            .spy(inst.components.locomotor.Stop)
+                            .was_called_with(match.is_ref(inst.components.locomotor))
                     end)
 
                     it("should call [player]:EnableMovementPrediction()", function()
                         assert.spy(inst.EnableMovementPrediction).was_not_called()
                         fn()
                         assert.spy(inst.EnableMovementPrediction).was_called(1)
-                        assert.spy(inst.EnableMovementPrediction).was_called_with(
-                            match.is_ref(inst),
-                            false
-                        )
+                        assert
+                            .spy(inst.EnableMovementPrediction)
+                            .was_called_with(match.is_ref(inst), false)
                     end)
 
                     TestSetSetting(fn, "misc", "movementprediction", "false")

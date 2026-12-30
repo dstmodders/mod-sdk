@@ -195,8 +195,7 @@ function World._GuessNrOfWalrusCamps()
     DebugString(
         "Found",
         tostring(World.nr_of_walrus_camps),
-        (World.nr_of_walrus_camps == 0 or World.nr_of_walrus_camps ~= 1)
-                and "Walrus Camps"
+        (World.nr_of_walrus_camps == 0 or World.nr_of_walrus_camps ~= 1) and "Walrus Camps"
             or "Walrus Camp"
     )
     return true

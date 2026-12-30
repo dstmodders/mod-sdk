@@ -178,12 +178,9 @@ describe("#sdk SDK.World", function()
                 assert.spy(_G.TheWorld.Map.IsPassableAtPoint).was_called(0)
                 fn()
                 assert.spy(_G.TheWorld.Map.IsPassableAtPoint).was_called(1)
-                assert.spy(_G.TheWorld.Map.IsPassableAtPoint).was_called_with(
-                    match.is_ref(_G.TheWorld.Map),
-                    1,
-                    0,
-                    -1
-                )
+                assert
+                    .spy(_G.TheWorld.Map.IsPassableAtPoint)
+                    .was_called_with(match.is_ref(_G.TheWorld.Map), 1, 0, -1)
             end)
 
             TestReturnTrue(fn)
@@ -218,10 +215,9 @@ describe("#sdk SDK.World", function()
                         assert.spy(_G.TheNet.SendWorldRollbackRequestToServer).was_not_called()
                         fn()
                         assert.spy(_G.TheNet.SendWorldRollbackRequestToServer).was_called(1)
-                        assert.spy(_G.TheNet.SendWorldRollbackRequestToServer).was_called_with(
-                            match.is_ref(_G.TheNet),
-                            1
-                        )
+                        assert
+                            .spy(_G.TheNet.SendWorldRollbackRequestToServer)
+                            .was_called_with(match.is_ref(_G.TheNet), 1)
                     end)
 
                     TestReturnTrue(fn)
@@ -357,10 +353,9 @@ describe("#sdk SDK.World", function()
                 assert.spy(_G.TheWorld.net.components.clock.GetTimeUntilPhase).was_not_called()
                 fn()
                 assert.spy(_G.TheWorld.net.components.clock.GetTimeUntilPhase).was_called(1)
-                assert.spy(_G.TheWorld.net.components.clock.GetTimeUntilPhase).was_called_with(
-                    match.is_ref(_G.TheWorld.net.components.clock),
-                    "day"
-                )
+                assert
+                    .spy(_G.TheWorld.net.components.clock.GetTimeUntilPhase)
+                    .was_called_with(match.is_ref(_G.TheWorld.net.components.clock), "day")
             end)
 
             it("should return TheWorld.net.components.clock:GetTimeUntilPhase() value", function()
