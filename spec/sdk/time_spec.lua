@@ -186,10 +186,9 @@ describe("#sdk SDK.Time", function()
                                     assert.spy(SDK.Debug.String).was_not_called()
                                     fn()
                                     assert.spy(SDK.Debug.String).was_called(2)
-                                    assert.spy(SDK.Debug.String).was_called_with(
-                                        "[time]",
-                                        "Pause game"
-                                    )
+                                    assert
+                                        .spy(SDK.Debug.String)
+                                        .was_called_with("[time]", "Pause game")
                                     assert.spy(SDK.Debug.String).was_called_with(
                                         "[notice]",
                                         "SDK.Time.Pause():",
@@ -216,10 +215,9 @@ describe("#sdk SDK.Time", function()
                     assert.spy(_G.TheSim.SetTimeScale).was_not_called()
                     fn()
                     assert.spy(_G.TheSim.SetTimeScale).was_called(1)
-                    assert.spy(_G.TheSim.SetTimeScale).was_called_with(
-                        match.is_ref(_G.TheSim),
-                        Time.time_scale_prev
-                    )
+                    assert
+                        .spy(_G.TheSim.SetTimeScale)
+                        .was_called_with(match.is_ref(_G.TheSim), Time.time_scale_prev)
                 end)
 
                 it("should call SetPause()", function()
@@ -282,9 +280,9 @@ describe("#sdk SDK.Time", function()
                                 assert.spy(SDK.Remote.SetTimeScale).was_not_called()
                                 fn()
                                 assert.spy(SDK.Remote.SetTimeScale).was_called(1)
-                                assert.spy(SDK.Remote.SetTimeScale).was_called_with(
-                                    Time.time_scale_prev
-                                )
+                                assert
+                                    .spy(SDK.Remote.SetTimeScale)
+                                    .was_called_with(Time.time_scale_prev)
                             end)
 
                             TestDebugString(fn, "Resume game")
@@ -300,9 +298,9 @@ describe("#sdk SDK.Time", function()
                                 assert.spy(SDK.Remote.SetTimeScale).was_not_called()
                                 fn()
                                 assert.spy(SDK.Remote.SetTimeScale).was_called(1)
-                                assert.spy(SDK.Remote.SetTimeScale).was_called_with(
-                                    Time.time_scale_prev
-                                )
+                                assert
+                                    .spy(SDK.Remote.SetTimeScale)
+                                    .was_called_with(Time.time_scale_prev)
                             end)
 
                             it("should debug strings", function()
@@ -310,10 +308,9 @@ describe("#sdk SDK.Time", function()
                                     assert.spy(SDK.Debug.String).was_not_called()
                                     fn()
                                     assert.spy(SDK.Debug.String).was_called(2)
-                                    assert.spy(SDK.Debug.String).was_called_with(
-                                        "[time]",
-                                        "Resume game"
-                                    )
+                                    assert
+                                        .spy(SDK.Debug.String)
+                                        .was_called_with("[time]", "Resume game")
                                     assert.spy(SDK.Debug.String).was_called_with(
                                         "[notice]",
                                         "SDK.Time.Resume():",

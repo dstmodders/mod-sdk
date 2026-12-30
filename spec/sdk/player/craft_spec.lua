@@ -140,22 +140,25 @@ describe("#sdk SDK.Player.Craft", function()
             describe("when a valid player is passed", function()
                 local function TestIsFreeBuildModeWasCalled()
                     it("should call [player].player_classified.isfreebuildmode:value()", function()
-                        assert.spy(_G.ThePlayer.player_classified.isfreebuildmode.value).was_not_called() -- luacheck: only
+                        assert
+                            .spy(_G.ThePlayer.player_classified.isfreebuildmode.value)
+                            .was_not_called() -- luacheck: only
                         fn()
-                        assert.spy(_G.ThePlayer.player_classified.isfreebuildmode.value).was_called(
-                            1
-                        )
-                        assert.spy(_G.ThePlayer.player_classified.isfreebuildmode.value).was_called_with( -- luacheck: only
-                            match.is_ref(_G.ThePlayer.player_classified.isfreebuildmode)
-                        )
+                        assert
+                            .spy(_G.ThePlayer.player_classified.isfreebuildmode.value)
+                            .was_called(1)
+                        assert
+                            .spy(_G.ThePlayer.player_classified.isfreebuildmode.value)
+                            .was_called_with( -- luacheck: only
+                                match.is_ref(_G.ThePlayer.player_classified.isfreebuildmode)
+                            )
                     end)
                 end
 
                 describe("and a free crafting is enabled", function()
                     before_each(function()
-                        _G.ThePlayer.player_classified.isfreebuildmode.value = spy.new(
-                            ReturnValueFn(true)
-                        )
+                        _G.ThePlayer.player_classified.isfreebuildmode.value =
+                            spy.new(ReturnValueFn(true))
                     end)
 
                     TestIsFreeBuildModeWasCalled()
@@ -163,9 +166,8 @@ describe("#sdk SDK.Player.Craft", function()
                 end)
 
                 describe("and a free crafting is disabled", function()
-                    _G.ThePlayer.player_classified.isfreebuildmode.value = spy.new(
-                        ReturnValueFn(false)
-                    )
+                    _G.ThePlayer.player_classified.isfreebuildmode.value =
+                        spy.new(ReturnValueFn(false))
 
                     TestIsFreeBuildModeWasCalled()
                     TestReturnFalse(fn)
@@ -224,22 +226,25 @@ describe("#sdk SDK.Player.Craft", function()
                         TestDebugString(fn, "Toggle free crafting:", "Player")
 
                         it("should call [player].components.builder:GiveAllRecipes()", function()
-                            assert.spy(_G.ThePlayer.components.builder.GiveAllRecipes).was_not_called() -- luacheck: only
+                            assert
+                                .spy(_G.ThePlayer.components.builder.GiveAllRecipes)
+                                .was_not_called() -- luacheck: only
                             fn()
                             assert.spy(_G.ThePlayer.components.builder.GiveAllRecipes).was_called(1)
-                            assert.spy(_G.ThePlayer.components.builder.GiveAllRecipes).was_called_with( -- luacheck: only
-                                match.is_ref(_G.ThePlayer.components.builder)
-                            )
+                            assert
+                                .spy(_G.ThePlayer.components.builder.GiveAllRecipes)
+                                .was_called_with( -- luacheck: only
+                                    match.is_ref(_G.ThePlayer.components.builder)
+                                )
                         end)
 
                         it("should call [player]:PushEvent()", function()
                             assert.spy(_G.ThePlayer.PushEvent).was_not_called()
                             fn()
                             assert.spy(_G.ThePlayer.PushEvent).was_called(1)
-                            assert.spy(_G.ThePlayer.PushEvent).was_called_with(
-                                match.is_ref(_G.ThePlayer),
-                                "techlevelchange"
-                            )
+                            assert
+                                .spy(_G.ThePlayer.PushEvent)
+                                .was_called_with(match.is_ref(_G.ThePlayer), "techlevelchange")
                         end)
 
                         TestReturnTrue(fn)
@@ -255,9 +260,9 @@ describe("#sdk SDK.Player.Craft", function()
                         assert.spy(SDK.Remote.Player.ToggleFreeCrafting).was_not_called()
                         fn()
                         assert.spy(SDK.Remote.Player.ToggleFreeCrafting).was_called(1)
-                        assert.spy(SDK.Remote.Player.ToggleFreeCrafting).was_called_with(
-                            _G.ThePlayer
-                        )
+                        assert
+                            .spy(SDK.Remote.Player.ToggleFreeCrafting)
+                            .was_called_with(_G.ThePlayer)
                     end)
 
                     it("should return SDK.Remote.Player.ToggleFreeCrafting() value", function()
@@ -411,9 +416,13 @@ describe("#sdk SDK.Player.Craft", function()
                                 it(
                                     "shouldn't call [player].replica.builder:RemoveRecipe()",
                                     function()
-                                        assert.spy(_G.ThePlayer.replica.builder.RemoveRecipe).was_not_called() -- luacheck: only
+                                        assert
+                                            .spy(_G.ThePlayer.replica.builder.RemoveRecipe)
+                                            .was_not_called() -- luacheck: only
                                         fn()
-                                        assert.spy(_G.ThePlayer.replica.builder.RemoveRecipe).was_not_called() -- luacheck: only
+                                        assert
+                                            .spy(_G.ThePlayer.replica.builder.RemoveRecipe)
+                                            .was_not_called() -- luacheck: only
                                     end
                                 )
 
@@ -435,15 +444,21 @@ describe("#sdk SDK.Player.Craft", function()
                                 end)
 
                                 it("should call [player].replica.builder:RemoveRecipe()", function()
-                                    assert.spy(_G.ThePlayer.replica.builder.RemoveRecipe).was_not_called() -- luacheck: only
+                                    assert
+                                        .spy(_G.ThePlayer.replica.builder.RemoveRecipe)
+                                        .was_not_called() -- luacheck: only
                                     fn()
-                                    assert.spy(_G.ThePlayer.replica.builder.RemoveRecipe).was_called( -- luacheck: only
-                                        1
-                                    )
-                                    assert.spy(_G.ThePlayer.replica.builder.RemoveRecipe).was_called_with( -- luacheck: only
-                                        match.is_ref(_G.ThePlayer.replica.builder),
-                                        "foo"
-                                    )
+                                    assert
+                                        .spy(_G.ThePlayer.replica.builder.RemoveRecipe)
+                                        .was_called( -- luacheck: only
+                                            1
+                                        )
+                                    assert
+                                        .spy(_G.ThePlayer.replica.builder.RemoveRecipe)
+                                        .was_called_with( -- luacheck: only
+                                            match.is_ref(_G.ThePlayer.replica.builder),
+                                            "foo"
+                                        )
                                 end)
 
                                 TestReturnTrue(fn)
@@ -461,10 +476,9 @@ describe("#sdk SDK.Player.Craft", function()
                         assert.spy(SDK.Remote.Player.LockRecipe).was_not_called()
                         fn()
                         assert.spy(SDK.Remote.Player.LockRecipe).was_called(1)
-                        assert.spy(SDK.Remote.Player.LockRecipe).was_called_with(
-                            "foo",
-                            _G.ThePlayer
-                        )
+                        assert
+                            .spy(SDK.Remote.Player.LockRecipe)
+                            .was_called_with("foo", _G.ThePlayer)
                     end)
 
                     it("should return SDK.Remote.Player.LockRecipe() value", function()
@@ -540,7 +554,8 @@ describe("#sdk SDK.Player.Craft", function()
                             assert.spy(_G.ThePlayer.components.builder.AddRecipe).was_not_called()
                             fn()
                             assert.spy(_G.ThePlayer.components.builder.AddRecipe).was_called(1)
-                            assert.spy(_G.ThePlayer.components.builder.AddRecipe).was_called_with(
+                            local spy = assert.spy(_G.ThePlayer.components.builder.AddRecipe)
+                            spy.was_called_with(
                                 match.is_ref(_G.ThePlayer.components.builder),
                                 "foo"
                             )
@@ -550,7 +565,8 @@ describe("#sdk SDK.Player.Craft", function()
                             assert.spy(_G.ThePlayer.PushEvent).was_not_called()
                             fn()
                             assert.spy(_G.ThePlayer.PushEvent).was_called(1)
-                            assert.spy(_G.ThePlayer.PushEvent).was_called_with(
+                            local spy = assert.spy(_G.ThePlayer.PushEvent)
+                            spy.was_called_with(
                                 match.is_ref(_G.ThePlayer),
                                 "unlockrecipe",
                                 { recipe = "foo" }
@@ -570,10 +586,9 @@ describe("#sdk SDK.Player.Craft", function()
                         assert.spy(SDK.Remote.Player.UnlockRecipe).was_not_called()
                         fn()
                         assert.spy(SDK.Remote.Player.UnlockRecipe).was_called(1)
-                        assert.spy(SDK.Remote.Player.UnlockRecipe).was_called_with(
-                            "foo",
-                            _G.ThePlayer
-                        )
+                        assert
+                            .spy(SDK.Remote.Player.UnlockRecipe)
+                            .was_called_with("foo", _G.ThePlayer)
                     end)
 
                     it("should return SDK.Remote.Player.UnlockRecipe() value", function()
@@ -711,16 +726,12 @@ describe("#sdk SDK.Player.Craft", function()
                     foo = {
                         builder_tag = "builder_tag",
                     },
-                }, Craft.FilterRecipesWith(
-                    "builder_tag"
-                ))
+                }, Craft.FilterRecipesWith("builder_tag"))
                 assert.is_same({
                     bar = {
                         placer = "placer",
                     },
-                }, Craft.FilterRecipesWith(
-                    "placer"
-                ))
+                }, Craft.FilterRecipesWith("placer"))
                 assert.is_same({}, Craft.FilterRecipesWith("foo"))
             end)
         end)
@@ -737,16 +748,12 @@ describe("#sdk SDK.Player.Craft", function()
                     bar = {
                         placer = "placer",
                     },
-                }, Craft.FilterRecipesWithout(
-                    "builder_tag"
-                ))
+                }, Craft.FilterRecipesWithout("builder_tag"))
                 assert.is_same({
                     foo = {
                         builder_tag = "builder_tag",
                     },
-                }, Craft.FilterRecipesWithout(
-                    "placer"
-                ))
+                }, Craft.FilterRecipesWithout("placer"))
                 assert.is_equal(2, TableCount(Craft.FilterRecipesWithout("foo")))
             end)
         end)
@@ -1003,7 +1010,8 @@ describe("#sdk SDK.Player.Craft", function()
                                     "1",
                                     "previously learned character recipes..."
                                 )
-                                assert.spy(SDK.Debug.String).was_called_with(
+                                local spy = assert.spy(SDK.Debug.String)
+                                spy.was_called_with(
                                     "[player]",
                                     "[craft]",
                                     "Unlocking all character recipes..."

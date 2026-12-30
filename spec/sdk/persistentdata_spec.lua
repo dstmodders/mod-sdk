@@ -426,12 +426,14 @@ describe("#sdk SDK.PersistentData", function()
                 assert.spy(_G.TheSim.GetPersistentString).was_not_called()
                 PersistentData.Load()
                 assert.spy(_G.TheSim.GetPersistentString).was_called(1)
-                assert.spy(_G.TheSim.GetPersistentString).was_called_with(
-                    match.is_ref(_G.TheSim),
-                    PersistentData.GetSaveName(),
-                    match.is_function(),
-                    false
-                )
+                assert
+                    .spy(_G.TheSim.GetPersistentString)
+                    .was_called_with(
+                        match.is_ref(_G.TheSim),
+                        PersistentData.GetSaveName(),
+                        match.is_function(),
+                        false
+                    )
             end)
 
             TestReturnSelf("Load")
@@ -599,7 +601,8 @@ describe("#sdk SDK.PersistentData", function()
                     assert.spy(_G.SavePersistentString).was_not_called()
                     PersistentData.Save()
                     assert.spy(_G.SavePersistentString).was_called(1)
-                    assert.spy(_G.SavePersistentString).was_called_with(
+                    local spy = assert.spy(_G.SavePersistentString)
+                    spy.was_called_with(
                         PersistentData.GetSaveName(),
                         nil,
                         PersistentData.is_encoded,
@@ -804,14 +807,18 @@ describe("#sdk SDK.PersistentData", function()
 
             describe("when in gameplay", function()
                 it("should call TheWorld.net.components.shardstate:GetMasterSessionId()", function()
-                    assert.spy(_G.TheWorld.net.components.shardstate.GetMasterSessionId).was_not_called() -- luacheck: only
+                    assert
+                        .spy(_G.TheWorld.net.components.shardstate.GetMasterSessionId)
+                        .was_not_called() -- luacheck: only
                     fn()
-                    assert.spy(_G.TheWorld.net.components.shardstate.GetMasterSessionId).was_called(
-                        1
-                    )
-                    assert.spy(_G.TheWorld.net.components.shardstate.GetMasterSessionId).was_called_with( -- luacheck: only
-                        match.is_ref(_G.TheWorld.net.components.shardstate)
-                    )
+                    assert
+                        .spy(_G.TheWorld.net.components.shardstate.GetMasterSessionId)
+                        .was_called(1)
+                    assert
+                        .spy(_G.TheWorld.net.components.shardstate.GetMasterSessionId)
+                        .was_called_with( -- luacheck: only
+                            match.is_ref(_G.TheWorld.net.components.shardstate)
+                        )
                 end)
 
                 it("should return the master session id", function()

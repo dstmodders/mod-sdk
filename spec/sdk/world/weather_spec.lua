@@ -123,10 +123,9 @@ describe("#sdk SDK.World.Weather", function()
             assert.spy(_G.TheWorld.PushEvent).was_not_called()
             fn()
             assert.spy(_G.TheWorld.PushEvent).was_called(calls)
-            assert.spy(_G.TheWorld.PushEvent).was_called_with(
-                match.is_ref(_G.TheWorld),
-                unpack(args)
-            )
+            assert
+                .spy(_G.TheWorld.PushEvent)
+                .was_called_with(match.is_ref(_G.TheWorld), unpack(args))
         end)
     end
 

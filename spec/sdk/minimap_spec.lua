@@ -66,10 +66,9 @@ describe("#sdk SDK.MiniMap", function()
             assert.spy(_G.TheWorld.minimap.MiniMap[name]).was_not_called()
             fn()
             assert.spy(_G.TheWorld.minimap.MiniMap[name]).was_called(1)
-            assert.spy(_G.TheWorld.minimap.MiniMap[name]).was_called_with(
-                match.is_ref(_G.TheWorld.minimap.MiniMap),
-                unpack(args)
-            )
+            assert
+                .spy(_G.TheWorld.minimap.MiniMap[name])
+                .was_called_with(match.is_ref(_G.TheWorld.minimap.MiniMap), unpack(args))
         end)
 
         it("should return TheWorld.minimap.MiniMap:" .. name .. "() value", function()

@@ -413,11 +413,8 @@ function PersistentData.OnLoad(str, cb)
 
     DebugString("[load]", "Success", "(length: " .. #str .. ")")
 
-    local data = TrackedAssert(
-        "TheSim:GetPersistentString " .. PersistentData.name,
-        json.decode,
-        str
-    )
+    local data =
+        TrackedAssert("TheSim:GetPersistentString " .. PersistentData.name, json.decode, str)
 
     if not data then
         data = _DEFAULT_PERSIST_DATA

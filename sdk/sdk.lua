@@ -861,8 +861,7 @@ end
 function SDK._DebugErrorNoDirectUse(module, field, name)
     SDK._DebugError(
         string.format(
-            type(field) == "function"
-                    and "Function %s.%s() shouldn't be used directly"
+            type(field) == "function" and "Function %s.%s() shouldn't be used directly"
                 or "Field %s.%s shouldn't be used directly",
             tostring(module),
             name
@@ -1081,11 +1080,8 @@ end
 setmetatable(SDK, {
     __index = function(self, k)
         if not self.IsLoaded(k) and _MODULES[k] then
-            local msg = string.format(
-                'SDK.%s is not loaded. Use SDK.LoadModule("%s") or SDK.Load()',
-                k,
-                k
-            )
+            local msg =
+                string.format('SDK.%s is not loaded. Use SDK.LoadModule("%s") or SDK.Load()', k, k)
             SDK._Error(msg)
             assert(false, msg)
             return

@@ -196,10 +196,9 @@ describe("#sdk SDK", function()
                     assert.spy(SDK._Error).was_not_called()
                     SDK.Load({})
                     assert.spy(SDK._Error).was_called(1)
-                    assert.spy(SDK._Error).was_called_with(
-                        "SDK.Load():",
-                        "required path not passed"
-                    )
+                    assert
+                        .spy(SDK._Error)
+                        .was_called_with("SDK.Load():", "required path not passed")
                 end)
 
                 TestReturnFalse(function()
@@ -855,9 +854,9 @@ describe("#sdk SDK", function()
                     assert.spy(_G.print).was_not_called()
                     SDK._Error("one", "two", "three")
                     assert.spy(_G.print).was_called(1)
-                    assert.spy(_G.print).was_called_with(
-                        "[sdk] [dst-mod-sdk] [error] one two three"
-                    )
+                    assert
+                        .spy(_G.print)
+                        .was_called_with("[sdk] [dst-mod-sdk] [error] one two three")
                 end)
             end)
 

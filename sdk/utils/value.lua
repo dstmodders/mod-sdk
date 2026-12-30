@@ -116,10 +116,7 @@ end
 -- @tparam any value
 -- @treturn boolean
 function Value.IsPrefab(value)
-    return type(value) == "string"
-            and PREFABFILES
-            and TableHasValue(PREFABFILES, value)
-            and true
+    return type(value) == "string" and PREFABFILES and TableHasValue(PREFABFILES, value) and true
         or false
 end
 

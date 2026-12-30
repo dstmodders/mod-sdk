@@ -335,7 +335,8 @@ function TestRemoteValid(name, options, ...)
                 assert.spy(_G.TheNet.SendRemoteExecute).was_not_called()
                 fn()
                 assert.spy(_G.TheNet.SendRemoteExecute).was_called(options.send.calls or 1)
-                assert.spy(_G.TheNet.SendRemoteExecute).was_called_with(
+                local spy = assert.spy(_G.TheNet.SendRemoteExecute)
+                spy.was_called_with(
                     match.is_ref(_G.TheNet),
                     options.send.data,
                     options.send.x,
