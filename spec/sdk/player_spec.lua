@@ -237,7 +237,7 @@ describe("#sdk SDK.Player", function()
         SDK.LoadModule("Debug")
         SDK.LoadModule("Player")
         SDK.LoadModule("Remote")
-        Player = SDK.Player
+        Player = SDK.Player.module
 
         -- spies
         if SDK.IsLoaded("Debug") then

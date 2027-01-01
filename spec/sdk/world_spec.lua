@@ -56,7 +56,7 @@ describe("#sdk SDK.World", function()
         SDK.LoadModule("Debug")
         SDK.LoadModule("Remote")
         SDK.LoadModule("World")
-        World = SDK.World
+        World = SDK.World.module
 
         -- spies
         if SDK.IsLoaded("Debug") then

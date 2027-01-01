@@ -56,7 +56,7 @@ describe("#sdk SDK.PersistentData", function()
         SDK.LoadModule("Utils")
         SDK.LoadModule("Debug")
         SDK.LoadModule("PersistentData")
-        PersistentData = SDK.PersistentData
+        PersistentData = SDK.PersistentData.module
 
         -- spies
         if SDK.IsLoaded("Debug") then

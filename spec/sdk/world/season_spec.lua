@@ -50,7 +50,7 @@ describe("#sdk SDK.World.Season", function()
         SDK.LoadModule("Debug")
         SDK.LoadModule("Remote")
         SDK.LoadModule("World")
-        Season = SDK.World.Season
+        Season = SDK.World.Season.module
 
         SetTestModule(Season)
 

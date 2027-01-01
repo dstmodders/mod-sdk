@@ -62,7 +62,7 @@ describe("#sdk SDK.World.Weather", function()
         SDK.LoadModule("Debug")
         SDK.LoadModule("Remote")
         SDK.LoadModule("World")
-        Weather = SDK.World.Weather
+        Weather = SDK.World.Weather.module
 
         SetTestModule(Weather)
 

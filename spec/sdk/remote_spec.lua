@@ -48,7 +48,7 @@ describe("#sdk SDK.Remote", function()
         SDK.LoadModule("Utils")
         SDK.LoadModule("Debug")
         SDK.LoadModule("Remote")
-        Remote = SDK.Remote
+        Remote = SDK.Remote.module
 
         SetTestModule(Remote)
 

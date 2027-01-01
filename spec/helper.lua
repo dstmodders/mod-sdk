@@ -63,18 +63,16 @@ end
 -- SDK
 --
 
+local env = {
+    modname = "dst-mod-sdk",
+    AddPrefabPostInit = function() end,
+}
+
 function LoadSDK()
-    return require("sdk/sdk").UnloadAllModules().SetIsSilent(true).Load(
-        {
-            modname = "dst-mod-sdk",
-            AddPrefabPostInit = function() end,
-        },
-        "",
-        {
-            "Dump",
-            "Test",
-        }
-    )
+    return require("sdk/sdk").UnloadAllModules().SetIsSilent(true).Load(env, "", {
+        "Dump",
+        "Test",
+    })
 end
 
 local SDK = LoadSDK()

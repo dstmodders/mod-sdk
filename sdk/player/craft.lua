@@ -344,7 +344,10 @@ return function(SDK)
             return false
         end
 
-        if #Craft.character_recipes[player.userid] == 0 then
+        if
+            not Craft.character_recipes[player.userid]
+            or #Craft.character_recipes[player.userid] == 0
+        then
             local recipes = Craft.FilterRecipesWith("builder_tag")
             local learned = Craft.FilterRecipesByLearned(recipes, player)
             local learned_total = SDK.Utils.Table.Count(learned)

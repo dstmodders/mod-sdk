@@ -84,7 +84,7 @@ describe("#sdk SDK.Player.Craft", function()
         SDK.LoadModule("Debug")
         SDK.LoadModule("Remote")
         SDK.LoadModule("Player")
-        Craft = SDK.Player.Craft
+        Craft = SDK.Player.Craft.module
 
         SetTestModule(Craft)
 
@@ -128,8 +128,6 @@ describe("#sdk SDK.Player.Craft", function()
             local fn = function()
                 return Craft.HasFreeCrafting()
             end
-
-            Craft = SDK.Player.Craft
 
             TestArgPlayer("HasFreeCrafting", {
                 empty = {},
@@ -949,7 +947,7 @@ describe("#sdk SDK.Player.Craft", function()
                 invalid = { "foo" },
                 valid = {
                     args = { _G.ThePlayer },
-                    calls = 1,
+                    calls = 0,
                 },
             })
 

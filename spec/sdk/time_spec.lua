@@ -41,7 +41,7 @@ describe("#sdk SDK.Time", function()
         SDK.LoadModule("Utils")
         SDK.LoadModule("Debug")
         SDK.LoadModule("Time")
-        Time = SDK.Time
+        Time = SDK.Time.module
 
         SetTestModule(Time)
 
@@ -212,12 +212,13 @@ describe("#sdk SDK.Time", function()
 
             local function TestLocal()
                 it("should call TheSim:SetTimeScale()", function()
+                    local time_scale_prev = Time.time_scale_prev
                     assert.spy(_G.TheSim.SetTimeScale).was_not_called()
                     fn()
                     assert.spy(_G.TheSim.SetTimeScale).was_called(1)
                     assert
                         .spy(_G.TheSim.SetTimeScale)
-                        .was_called_with(match.is_ref(_G.TheSim), Time.time_scale_prev)
+                        .was_called_with(match.is_ref(_G.TheSim), time_scale_prev)
                 end)
 
                 it("should call SetPause()", function()
@@ -277,12 +278,11 @@ describe("#sdk SDK.Time", function()
                             end)
 
                             it("should call SDK.Remote.SetTimeScale()", function()
+                                local time_scale_prev = Time.time_scale_prev
                                 assert.spy(SDK.Remote.SetTimeScale).was_not_called()
                                 fn()
                                 assert.spy(SDK.Remote.SetTimeScale).was_called(1)
-                                assert
-                                    .spy(SDK.Remote.SetTimeScale)
-                                    .was_called_with(Time.time_scale_prev)
+                                assert.spy(SDK.Remote.SetTimeScale).was_called_with(time_scale_prev)
                             end)
 
                             TestDebugString(fn, "Resume game")
@@ -295,12 +295,11 @@ describe("#sdk SDK.Time", function()
                             end)
 
                             it("should call SDK.Remote.SetTimeScale()", function()
+                                local time_scale_prev = Time.time_scale_prev
                                 assert.spy(SDK.Remote.SetTimeScale).was_not_called()
                                 fn()
                                 assert.spy(SDK.Remote.SetTimeScale).was_called(1)
-                                assert
-                                    .spy(SDK.Remote.SetTimeScale)
-                                    .was_called_with(Time.time_scale_prev)
+                                assert.spy(SDK.Remote.SetTimeScale).was_called_with(time_scale_prev)
                             end)
 
                             it("should debug strings", function()

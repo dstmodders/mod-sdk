@@ -20,7 +20,7 @@ describe("#sdk SDK.Input", function()
         SDK.LoadModule("Debug")
         SDK.LoadModule("FrontEnd")
         SDK.LoadModule("Input")
-        Input = SDK.Input
+        Input = SDK.Input.module
 
         SetTestModule(Input)
 
