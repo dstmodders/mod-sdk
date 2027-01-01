@@ -16,6 +16,7 @@ on:
     branches:
       - develop
       - main
+  workflow_dispatch:
 
 env:
   SLACK_CHANNEL: ${{ secrets.SLACK_CHANNEL }}
