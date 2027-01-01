@@ -48,7 +48,7 @@ describe("#sdk SDK.MiniMap", function()
         SDK.SetPath("yoursubdirectory/sdk")
         SDK.LoadModule("Utils")
         SDK.LoadModule("MiniMap")
-        MiniMap = SDK.MiniMap
+        MiniMap = SDK.MiniMap.module
     end)
 
     local function TestDebugString(fn, ...)

@@ -10,7 +10,7 @@ describe("#sdk SDK.Console", function()
         SDK.SetPath("yoursubdirectory/sdk")
         SDK.LoadModule("Utils")
         SDK.LoadModule("Console")
-        Console = SDK.Console
+        Console = SDK.Console.module
     end)
 
     teardown(function()
