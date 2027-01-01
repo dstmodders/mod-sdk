@@ -1,12 +1,12 @@
 # mod-sdk
 
-[![CI](https://img.shields.io/github/workflow/status/dstmodders/mod-sdk/CI?label=ci)](https://github.com/dstmodders/mod-sdk/actions/workflows/ci.yml)
-[![Deploy](https://img.shields.io/github/workflow/status/dstmodders/mod-sdk/Deploy?label=deploy)](https://github.com/dstmodders/mod-sdk/actions/workflows/deploy.yml)
-[![Codecov](https://img.shields.io/codecov/c/github/dstmodders/mod-sdk.svg)](https://codecov.io/gh/dstmodders/mod-sdk)
+[![CI][ci]](https://github.com/dstmodders/mod-sdk/actions/workflows/ci.yml?query=branch%3Amain)
+[![CD][cd]](https://github.com/dstmodders/mod-sdk/actions/workflows/cd.yml?query=branch%3Amain)
+[![Codecov][codecov]](https://codecov.io/gh/dstmodders/mod-sdk/branch/main)
 
 ## Overview
 
-SDK for making [Don't Starve Together][] mods.
+SDK for making [Don't Starve Together] mods.
 
 - [Why?](#why)
 - [Quick Start](#quick-start)
@@ -67,11 +67,12 @@ local SDK = require "<your modname>/sdk_instance"
 dumptable(SDK.Entity.GetTags(ThePlayer))
 ```
 
-To learn more, explore the [usage][].
+To learn more, explore the [usage].
 
 ## Features
 
-_**NB!** Not all features are covered yet._
+> [!NOTE]
+> Not all features are covered yet.
 
 The whole SDK comprises modules and submodules with different functionality:
 
@@ -85,38 +86,41 @@ The whole SDK comprises modules and submodules with different functionality:
 
 ## Examples
 
-_**NB!** The mentioned mods are currently in the process of migration to SDK.
-Check out their `sdk` branches first._
+> [!NOTE]
+> The mentioned mods are currently in the process of migration to SDK. Check out
+> their `sdk` branches first.
 
 The best way to see if this project is worth it, check out my following mods
 which use this SDK:
 
-- [Auto Join][]
-- [Dev Tools][]
-- [Keep Following][]
+- [Auto Join]
+- [Dev Tools]
+- [Keep Following]
 
-Or you could explore the [documentation][] as some functions may have usage
+Or you could explore the [documentation] as some functions may have usage
 examples.
 
 ## Documentation
 
-The [LDoc][] documentation generator has been used for generating documentation,
+The [LDoc] documentation generator has been used for generating documentation,
 and the most recent version can be found here:
 https://docs.dstmodders.com/sdk/
 
-- [Usage][]
-- [Features][]
+- [Usage]
+- [Features]
 
 ## License
 
 Released under the [MIT License](https://opensource.org/licenses/MIT).
 
 [auto join]: https://github.com/dstmodders/mod-auto-join
+[cd]: https://img.shields.io/github/actions/workflow/status/dstmodders/mod-sdk/cd.yml?branch=main&label=cd&logo=github
+[ci]: https://img.shields.io/github/actions/workflow/status/dstmodders/mod-sdk/ci.yml?branch=main&label=ci&logo=github
+[codecov]: https://img.shields.io/codecov/c/github/dstmodders/mod-sdk/main?logo=codecov&label=codecov
 [dev tools]: https://github.com/dstmodders/mod-dev-tools
 [documentation]: https://docs.dstmodders.com/sdk/
 [don't starve together]: https://www.klei.com/games/dont-starve-together
 [features]: readme/02-features.md
 [keep following]: https://github.com/dstmodders/mod-keep-following
 [ldoc]: https://stevedonovan.github.io/ldoc/
-[trello]: https://trello.com/
 [usage]: readme/01-usage.md
