@@ -31,7 +31,7 @@ describe("#sdk SDK.Utils.Value", function()
     end)
 
     before_each(function()
-        Value = require("sdk/utils/value")
+        Value = require("sdk/utils/value")()
     end)
 
     local function TestChecker(name, valid, invalid)

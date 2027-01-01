@@ -56,7 +56,7 @@ describe("#sdk SDK.PersistentData", function()
         SDK.LoadModule("Utils")
         SDK.LoadModule("Debug")
         SDK.LoadModule("PersistentData")
-        PersistentData = require("yoursubdirectory/sdk/sdk/persistentdata")
+        PersistentData = SDK.PersistentData
 
         -- spies
         if SDK.IsLoaded("Debug") then

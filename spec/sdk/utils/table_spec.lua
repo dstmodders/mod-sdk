@@ -5,7 +5,7 @@ describe("#sdk SDK.Utils.Table", function()
     local Table
 
     before_each(function()
-        Table = require("sdk/utils/table")
+        Table = require("sdk/utils/table")()
     end)
 
     describe("Compare()", function()

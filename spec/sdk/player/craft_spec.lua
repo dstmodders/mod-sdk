@@ -84,7 +84,7 @@ describe("#sdk SDK.Player.Craft", function()
         SDK.LoadModule("Debug")
         SDK.LoadModule("Remote")
         SDK.LoadModule("Player")
-        Craft = require("yoursubdirectory/sdk/sdk/player/craft")
+        Craft = SDK.Player.Craft
 
         SetTestModule(Craft)
 
@@ -129,7 +129,7 @@ describe("#sdk SDK.Player.Craft", function()
                 return Craft.HasFreeCrafting()
             end
 
-            Craft = require("yoursubdirectory/sdk/sdk/player/craft")
+            Craft = SDK.Player.Craft
 
             TestArgPlayer("HasFreeCrafting", {
                 empty = {},

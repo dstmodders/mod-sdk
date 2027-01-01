@@ -237,7 +237,7 @@ describe("#sdk SDK.Player", function()
         SDK.LoadModule("Debug")
         SDK.LoadModule("Player")
         SDK.LoadModule("Remote")
-        Player = require("yoursubdirectory/sdk/sdk/player")
+        Player = SDK.Player
 
         -- spies
         if SDK.IsLoaded("Debug") then

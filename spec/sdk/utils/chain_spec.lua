@@ -14,7 +14,7 @@ describe("#sdk SDK.Utils.Chain", function()
 
     before_each(function()
         -- initialization
-        Chain = require("sdk/utils/chain")
+        Chain = require("sdk/utils/chain")()
 
         value = 42
         netvar = { value = spy.new(ReturnValueFn(value)) }

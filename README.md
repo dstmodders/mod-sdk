@@ -56,13 +56,14 @@ git submodule add https://github.com/dstmodders/mod-sdk \
 
 ```lua
 local SDK = require("<your subdirectory>/sdk/sdk/sdk").Load(env, "<your subdirectory>/sdk")
+package.loaded["<your modname>/sdk_instance"] = SDK
 ```
 
 **Step 3/3**. Start using it directly in your `modmain.lua` or in any other file
 by requiring it:
 
 ```lua
-local SDK = require "<your subdirectory>/sdk/sdk/sdk"
+local SDK = require "<your modname>/sdk_instance"
 dumptable(SDK.Entity.GetTags(ThePlayer))
 ```
 
