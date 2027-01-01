@@ -26,15 +26,18 @@ require it as any other Lua module and load it by calling the corresponding
 `SDK.Load()` function.
 
 ```lua
-local SDK = require "<your subdirectory>/sdk/sdk/sdk"
-SDK.Load(env, "<your subdirectory>/sdk")
+local SDK = require("<your subdirectory>/sdk/sdk/sdk").Load(env, "<your subdirectory>/sdk")
+package.loaded["<your modname>/sdk_instance"] = SDK
 ```
+
+Each mod receives its own SDK instance. Store it under a mod-specific key so
+other files in the mod can require the same instance.
 
 A good place to load SDK is `modmain.lua`. You may also pass a third parameter
 to `SDK.Load()` to load only the modules you need. For example:
 
 ```lua
-SDK.Load(env, "<your subdirectory>/sdk", {
+SDK = require("<your subdirectory>/sdk/sdk/sdk").Load(env, "<your subdirectory>/sdk", {
     "Config",
     "Console",
     "Constant",
@@ -65,6 +68,7 @@ SDK.Load(env, "<your subdirectory>/sdk", {
         "Weather",
     },
 })
+package.loaded["<your modname>/sdk_instance"] = SDK
 ```
 
 You can remove the unused modules from production version to decrease the amount
@@ -77,7 +81,7 @@ That's it! Start using it directly in your `modmain.lua` or in any other file by
 requiring it:
 
 ```lua
-local SDK = require "<your subdirectory>/sdk/sdk/sdk"
+local SDK = require "<your modname>/sdk_instance"
 dumptable(SDK.Entity.GetTags(ThePlayer))
 ```
 

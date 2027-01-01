@@ -4,11 +4,12 @@
 -- This is an SDK entry point. On its own it doesn't do much and requires `SDK.Load` to be called
 -- inside your `modmain.lua` in order to initialize SDK and load all corresponding submodules.
 --
---    require("<your subdirectory>/sdk/sdk/sdk").Load(env, "<your subdirectory>/sdk")
+--    local SDK = require("<your subdirectory>/sdk/sdk/sdk").Load(env, "<your subdirectory>/sdk")
+--    package.loaded["<your modname>/sdk_instance"] = SDK
 --
 -- That's it! You may now use SDK by requiring it in any of your mod files:
 --
---    local SDK = require "<your subdirectory>/sdk/sdk/sdk"
+--    local SDK = require "<your modname>/sdk_instance"
 --    dumptable(SDK.Entity.GetTags(ThePlayer))
 --
 -- **Source Code:** [https://github.com/dstmodders/dst-mod-sdk](https://github.com/dstmodders/dst-mod-sdk)
