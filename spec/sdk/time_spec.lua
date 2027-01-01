@@ -41,7 +41,7 @@ describe("#sdk SDK.Time", function()
         SDK.LoadModule("Utils")
         SDK.LoadModule("Debug")
         SDK.LoadModule("Time")
-        Time = require("yoursubdirectory/sdk/sdk/time")
+        Time = SDK.Time
 
         SetTestModule(Time)
 

@@ -135,7 +135,7 @@ describe("#sdk SDK.Player.Attribute", function()
         SDK.LoadModule("Debug")
         SDK.LoadModule("Remote")
         SDK.LoadModule("Player")
-        Attribute = require("yoursubdirectory/sdk/sdk/player/attribute")
+        Attribute = SDK.Player.Attribute
 
         SetTestModule(Attribute)
 

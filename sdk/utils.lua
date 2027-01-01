@@ -16,38 +16,38 @@
 -- @license MIT
 -- @release 0.1
 ----
-local Utils = {}
+return function(SDK)
+    local Utils = {}
 
-local SDK
+    --- Asserts if a field is not missing.
+    -- @tparam string name
+    -- @tparam any field
+    function Utils.AssertRequiredField(name, field)
+        assert(field ~= nil, string.format("Required %s is missing", name))
+    end
 
---- Asserts if a field is not missing.
--- @tparam string name
--- @tparam any field
-function Utils.AssertRequiredField(name, field)
-    assert(field ~= nil, string.format("Required %s is missing", name))
+    --- Lifecycle
+    -- @section lifecycle
+
+    --- Initializes.
+    -- @tparam SDK sdk
+    -- @tparam table submodules
+    -- @treturn SDK.Utils
+    function Utils._DoInit(sdk, submodules)
+        SDK = sdk
+
+        submodules = submodules ~= nil and submodules
+            or {
+                Chain = "sdk/utils/chain",
+                Table = "sdk/utils/table",
+                Value = "sdk/utils/value",
+            }
+
+        SDK._SetModuleName(SDK, Utils, "Utils")
+        SDK.LoadSubmodules(Utils, submodules)
+
+        return SDK._DoInitModule(SDK, Utils, "Utils")
+    end
+
+    return Utils
 end
-
---- Lifecycle
--- @section lifecycle
-
---- Initializes.
--- @tparam SDK sdk
--- @tparam table submodules
--- @treturn SDK.Utils
-function Utils._DoInit(sdk, submodules)
-    SDK = sdk
-
-    submodules = submodules ~= nil and submodules
-        or {
-            Chain = "sdk/utils/chain",
-            Table = "sdk/utils/table",
-            Value = "sdk/utils/value",
-        }
-
-    SDK._SetModuleName(SDK, Utils, "Utils")
-    SDK.LoadSubmodules(Utils, submodules)
-
-    return SDK._DoInitModule(SDK, Utils, "Utils")
-end
-
-return Utils

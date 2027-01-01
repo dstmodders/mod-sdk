@@ -48,7 +48,7 @@ describe("#sdk SDK.Remote", function()
         SDK.LoadModule("Utils")
         SDK.LoadModule("Debug")
         SDK.LoadModule("Remote")
-        Remote = require("yoursubdirectory/sdk/sdk/remote")
+        Remote = SDK.Remote
 
         SetTestModule(Remote)
 

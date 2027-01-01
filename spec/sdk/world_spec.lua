@@ -56,7 +56,7 @@ describe("#sdk SDK.World", function()
         SDK.LoadModule("Debug")
         SDK.LoadModule("Remote")
         SDK.LoadModule("World")
-        World = require("yoursubdirectory/sdk/sdk/world")
+        World = SDK.World
 
         -- spies
         if SDK.IsLoaded("Debug") then

@@ -62,7 +62,7 @@ describe("#sdk SDK.World.Weather", function()
         SDK.LoadModule("Debug")
         SDK.LoadModule("Remote")
         SDK.LoadModule("World")
-        Weather = require("yoursubdirectory/sdk/sdk/world/weather")
+        Weather = SDK.World.Weather
 
         SetTestModule(Weather)
 

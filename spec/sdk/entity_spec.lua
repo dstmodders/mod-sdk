@@ -61,7 +61,7 @@ describe("#sdk SDK.Entity", function()
         SDK.SetPath("yoursubdirectory/sdk")
         SDK.LoadModule("Utils")
         SDK.LoadModule("Entity")
-        Entity = require("yoursubdirectory/sdk/sdk/entity")
+        Entity = SDK.Entity
     end)
 
     after_each(function()

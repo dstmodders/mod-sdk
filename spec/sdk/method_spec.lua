@@ -47,7 +47,7 @@ describe("#sdk SDK.Method", function()
         SDK.SetPath("yoursubdirectory/sdk")
         SDK.LoadModule("Utils")
         SDK.LoadModule("Method")
-        Method = require("yoursubdirectory/sdk/sdk/method")
+        Method = SDK.Method
     end)
 
     after_each(function()
